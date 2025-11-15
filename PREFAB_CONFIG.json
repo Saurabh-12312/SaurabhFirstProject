@@ -1,0 +1,193 @@
+{
+  "prefabs": {
+    "player_car": {
+      "name": "PlayerCar",
+      "description": "The player-controlled car",
+      "components": [
+        "Transform",
+        "Capsule (Mesh) or Cube for body",
+        "Rigidbody (Is Kinematic: false, Use Gravity: true)",
+        "Capsule Collider (Is Trigger: false) - main collision",
+        "PlayerController script",
+        "Tag: 'Player'"
+      ],
+      "transform": {
+        "position": [0, 0.5, 0],
+        "rotation": [0, 0, 0],
+        "scale": [1, 0.8, 2]
+      },
+      "rigidbody": {
+        "mass": 2,
+        "drag": 0.5,
+        "angular_drag": 0.5,
+        "use_gravity": true,
+        "is_kinematic": false,
+        "freeze_rotation": true
+      }
+    },
+    
+    "obstacle_car": {
+      "name": "ObstacleCar",
+      "description": "Enemy car that moves down the road",
+      "components": [
+        "Transform",
+        "Cube for body (scaled)",
+        "Rigidbody (Is Kinematic: false, Use Gravity: false)",
+        "Box Collider (Is Trigger: true)",
+        "CollisionHandler script (isObstacle: true)"
+      ],
+      "transform": {
+        "position": [0, 0.5, 80],
+        "rotation": [0, 0, 0],
+        "scale": [0.9, 0.7, 1.8]
+      },
+      "rigidbody": {
+        "mass": 1,
+        "drag": 0,
+        "angular_drag": 0.05,
+        "use_gravity": false,
+        "is_kinematic": false,
+        "freeze_rotation": true,
+        "freeze_position_x": true,
+        "freeze_position_y": true
+      },
+      "material": {
+        "name": "ObstacleCarMaterial",
+        "color": [0.8, 0.2, 0.2, 1],
+        "color_name": "Red"
+      }
+    },
+    
+    "obstacle_cone": {
+      "name": "ObstacleCone",
+      "description": "Traffic cone obstacle",
+      "components": [
+        "Transform",
+        "Cone mesh or Cylinder scaled",
+        "Rigidbody (Is Kinematic: false, Use Gravity: false)",
+        "Capsule Collider (Is Trigger: true, radius: 0.3)",
+        "CollisionHandler script (isObstacle: true)"
+      ],
+      "transform": {
+        "position": [0, 0.4, 80],
+        "rotation": [0, 0, 0],
+        "scale": [0.4, 0.8, 0.4]
+      },
+      "rigidbody": {
+        "use_gravity": false,
+        "is_kinematic": false,
+        "freeze_position_x": true,
+        "freeze_position_y": true
+      },
+      "material": {
+        "name": "ConeMaterial",
+        "color": [1, 0.5, 0, 1],
+        "color_name": "Orange"
+      }
+    },
+    
+    "obstacle_barrier": {
+      "name": "ObstacleBarrier",
+      "description": "Road barrier",
+      "components": [
+        "Transform",
+        "Cube for barrier",
+        "Rigidbody (Is Kinematic: false, Use Gravity: false)",
+        "Box Collider (Is Trigger: true)",
+        "CollisionHandler script (isObstacle: true)"
+      ],
+      "transform": {
+        "position": [0, 0.25, 80],
+        "rotation": [0, 0, 0],
+        "scale": [3, 0.5, 0.3]
+      },
+      "rigidbody": {
+        "use_gravity": false,
+        "is_kinematic": false,
+        "freeze_position_x": true,
+        "freeze_position_y": true
+      },
+      "material": {
+        "name": "BarrierMaterial",
+        "color": [0.3, 0.3, 0.3, 1],
+        "color_name": "Dark gray"
+      }
+    },
+    
+    "coin": {
+      "name": "Coin",
+      "description": "Collectible coin for bonus score",
+      "components": [
+        "Transform",
+        "Sphere mesh",
+        "Rigidbody (Is Kinematic: false, Use Gravity: false)",
+        "Sphere Collider (Is Trigger: true, radius: 0.25)",
+        "CollisionHandler script (isCoin: true, coinValue: 10)"
+      ],
+      "transform": {
+        "position": [0, 1, 80],
+        "rotation": [0, 0, 0],
+        "scale": [0.5, 0.5, 0.5]
+      },
+      "rigidbody": {
+        "use_gravity": false,
+        "is_kinematic": false,
+        "freeze_position_x": true,
+        "freeze_position_y": true
+      },
+      "material": {
+        "name": "CoinMaterial",
+        "color": [1, 0.85, 0, 1],
+        "color_name": "Gold"
+      }
+    },
+    
+    "road": {
+      "name": "Road",
+      "description": "The road plane",
+      "components": [
+        "Transform",
+        "Plane mesh (scaled)",
+        "Mesh Collider (Is Trigger: false)"
+      ],
+      "transform": {
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0],
+        "scale": [4, 1, 100]
+      },
+      "material": {
+        "name": "RoadMaterial",
+        "color": [0.2, 0.2, 0.2, 1],
+        "color_name": "Dark gray"
+      }
+    }
+  },
+  
+  "scene_setup": {
+    "camera": {
+      "name": "Main Camera",
+      "position": [0, 8, -15],
+      "rotation": [25, 0, 0],
+      "field_of_view": 60,
+      "far_clip_plane": 1000
+    },
+    
+    "lighting": {
+      "directional_light": {
+        "rotation": [60, -30, 0],
+        "intensity": 1.2,
+        "color": "white"
+      }
+    },
+    
+    "hierarchy": [
+      "Main Camera",
+      "Directional Light",
+      "Road (Plane)",
+      "PlayerCar (with PlayerController)",
+      "ObstacleSpawner (empty GameObject, parent for spawned obstacles)",
+      "GameManager (empty GameObject, with GameManager script)",
+      "UIManager (empty GameObject, with UIManager script and Canvas children)"
+    ]
+  }
+}
